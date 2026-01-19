@@ -1,0 +1,57 @@
+import React, { useState } from 'react';
+import { StyleSheet, Text, View, Image, TouchableOpacity, ScrollView } from 'react-native';
+
+export default function App() {
+  const [steps, setSteps] = useState(4520);
+  const [sleepHours, setSleepHours] = useState(7.5);
+
+  return (
+    <SafeAreaView style={styles.container}>
+      {/* App Logo Section */}
+      <View style={styles.header}>
+        <View style={styles.logoPlaceholder}>
+          <Text style={styles.logoText}>LOGO</Text> 
+          {/* Note: This is your White Logo area */}
+        </View>
+        <Text style={styles.title}>PulseTrack</Text>
+      </View>
+
+      <ScrollView style={styles.content}>
+        {/* Step Counter Card */}
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Daily Steps</Text>
+          <Text style={styles.stat}>{steps}</Text>
+          <Text style={styles.subStat}>Target: 10,000</Text>
+        </View>
+
+        {/* Sleep Tracker Card */}
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Sleep Analysis</Text>
+          <Text style={styles.stat}>{sleepHours} hrs</Text>
+          <Text style={styles.subStat}>Quality: Deep Sleep</Text>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#F5F7FA' },
+  header: { alignItems: 'center', marginTop: 50, marginBottom: 20 },
+  logoPlaceholder: { 
+    width: 80, height: 80, borderRadius: 20, 
+    backgroundColor: '#FFFFFF', // Your White Logo requirement
+    justifyContent: 'center', alignItems: 'center',
+    elevation: 5, shadowColor: '#000', shadowOpacity: 0.1,
+  },
+  logoText: { color: '#333', fontWeight: 'bold' },
+  title: { fontSize: 24, fontWeight: '700', marginTop: 15 },
+  content: { padding: 20 },
+  card: { 
+    backgroundColor: '#FFF', padding: 25, borderRadius: 20, 
+    marginBottom: 20, elevation: 3 
+  },
+  cardTitle: { color: '#888', fontSize: 16, marginBottom: 10 },
+  stat: { fontSize: 32, fontWeight: 'bold', color: '#2D3436' },
+  subStat: { color: '#00B894', marginTop: 5 }
+});
